@@ -1,0 +1,14 @@
+# ALEMZAI
+
+> Independent creative technology studio in New York. ALEMZAI builds websites, automation, brand systems and practical IT solutions, and publishes ALEMZAI Tools, a free online calculator and converter website.
+
+## Studio
+
+- [ALEMZAI homepage](https://alemzai.com/): Services, selected work, process and studio information.
+- [Contact](https://alemzai.com/#contact): Project inquiries.
+
+## Product
+
+- [ALEMZAI Tools](https://tools.alemzai.com/): Free calculators and converters for math, finance, dates, unit conversions, construction and business.
+- [Calculator catalog](https://tools.alemzai.com/tools.json): Machine-readable index of calculators.
+- [Calculator documentation for AI](https://tools.alemzai.com/llms.txt): Calculator links, topics, examples and limitations.
