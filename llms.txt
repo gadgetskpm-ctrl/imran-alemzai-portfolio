@@ -10,6 +10,14 @@
 - [Project FAQ](https://alemzai.com/#faq)
 - [Contact](https://alemzai.com/#contact): Project inquiries.
 
+## Detailed services
+
+- [Small business website design](https://alemzai.com/services/website-design/): Custom business websites, responsive landing pages and website redesigns. Plan the customer journey, mobile experience and search-ready structure with ALEMZAI.
+- [Shopify store design and development](https://alemzai.com/services/shopify-development/): Plan a Shopify storefront, product collections, mobile product pages and a clearer shopping journey. Discuss Shopify setup or redesign with ALEMZAI.
+- [Business workflow automation](https://alemzai.com/services/workflow-automation/): Automate customer inquiries, lead routing, CRM updates and follow-ups with review steps. Discuss custom AI workflows and integrations with ALEMZAI.
+- [Brand design and digital campaign creative](https://alemzai.com/services/brand-marketing/): Build consistent brand assets, product photography concepts, social content and short video ad creative for your business. Discuss an ALEMZAI project.
+- [Small business IT support and implementation](https://alemzai.com/services/it-implementation/): Scope practical IT setup, business app configuration, documentation and staff onboarding. Discuss a defined technical project with ALEMZAI.
+
 ## Product
 
 - [ALEMZAI Tools](https://tools.alemzai.com/): Free calculators and converters for math, finance, dates, unit conversions, construction and business.

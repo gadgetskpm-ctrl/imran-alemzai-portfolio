@@ -351,3 +351,9 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
  @keyframes journey-packet{0%{left:50%;opacity:0}16%{opacity:1}80%{opacity:1}100%{left:calc(150% - 9px);opacity:0}}
 }
 @media(max-width:760px){.journey-handoff{display:none!important}.journey-mobile-progress:not([hidden]){gap:5px}}
+
+/* Crawlable service detail links remain available regardless of active tab. */
+.service-detail-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 8px;align-items:center}
+.service-detail-links a,.interactive-services .service-card li a{color:#c7f66d;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.service-detail-links a{font-size:14px;line-height:1.45;padding:6px 0}
+@media(max-width:760px){.service-detail-links{gap:4px 18px;margin:12px 0}.service-detail-links a{font-size:.9rem}}
