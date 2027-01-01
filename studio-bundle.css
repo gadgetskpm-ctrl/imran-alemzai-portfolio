@@ -289,3 +289,6 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
 .tools-signature img{display:block;width:168px;height:auto;border-radius:0}
 .product-browser-top .tools-signature img{width:140px;border-radius:0}
 .product-browser-top{padding-block:7px}
+
+/* Light gallery surface: preserve readable text contrast. */
+.work-gallery .gallery-head p{color:#4b5058}
