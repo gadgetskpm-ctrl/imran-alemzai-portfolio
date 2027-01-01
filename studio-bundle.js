@@ -134,21 +134,71 @@
  if(!root)return;
  const steps=[...root.querySelectorAll('[data-journey-step]')];
  const links=[...root.querySelectorAll('[data-journey-link]')];
- let pending=false;
- let previous=-1;
+ if(!steps.length)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const mobileProgress=root.querySelector('.journey-mobile-progress');
+ const current=root.querySelector('[data-journey-current]');
+ const count=root.querySelector('[data-journey-count]');
+ const progress=root.querySelector('[data-journey-progress]');
+ if(mobileProgress)mobileProgress.hidden=false; 
+ const handoffPanel=root.querySelector('.journey-handoff');
+ const handoffLabels=[...root.querySelectorAll('[data-journey-handoff]')];
+ const stageNames=steps.map(step=>step.querySelector('h3').textContent);
+ const payloads=steps.map(step=>step.querySelector('.journey-deliverable strong').textContent);
+ if(handoffPanel)handoffPanel.hidden=false;
+ let pending=false,previous=-1;
+ const reveal=step=>{
+  if(!step.classList.contains('journey-waiting'))return;
+  step.classList.remove('journey-waiting');
+  step.classList.add('journey-revealed');
+ };
+ let observer;
+ if('IntersectionObserver' in window&&!reduce.matches){
+  root.classList.add('journey-motion');
+  observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.isIntersecting){reveal(entry.target);observer.unobserve(entry.target);}
+   }
+  },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  steps.forEach(step=>{
+   // Leave content already on screen, deep links and focused targets readable.
+   if(step.getBoundingClientRect().top>innerHeight-40&&location.hash!=='#'+step.id){
+    step.classList.add('journey-waiting');
+    observer.observe(step);
+   }
+   step.addEventListener('focusin',()=>{reveal(step);observer.unobserve(step);});
+  });
+  const revealTarget=()=>{const step=steps.find(s=>'#'+s.id===location.hash);if(step){reveal(step);observer.unobserve(step);}};
+  addEventListener('hashchange',revealTarget);
+  reduce.addEventListener?.('change',()=>{
+   if(reduce.matches){observer.disconnect();root.classList.remove('journey-motion');steps.forEach(step=>step.classList.remove('journey-waiting','journey-revealed'));}
+  });
+ }
  const update=()=>{
   pending=false;
-  const trigger=innerHeight*.52;
+  const trigger=innerHeight*.54;
   let active=0;
   steps.forEach((step,i)=>{if(step.getBoundingClientRect().top<=trigger)active=i});
   if(active===previous)return;
+  const movedForward=previous>=0&&active>previous;
   previous=active;
+  links.forEach(link=>link.classList.remove('is-transferring'));
+  if(movedForward&&active>0&&!reduce.matches)links[active-1]?.classList.add('is-transferring');
+  const transfer=active>0?stageNames[active-1]+' → '+stageNames[active]+' · '+payloads[active-1]:'Discover · Business goals and audience';
+  handoffLabels.forEach(label=>label.textContent=transfer);
   steps.forEach((step,i)=>step.classList.toggle('is-active',i===active));
   links.forEach((link,i)=>{link.classList.toggle('is-past',i<active);if(i===active)link.setAttribute('aria-current','step');else link.removeAttribute('aria-current')});
+  // If scroll jumps directly to a stage, reveal it immediately.
+  const activeStep=steps[active];
+  if(activeStep.getBoundingClientRect().top<=trigger&&activeStep.getBoundingClientRect().bottom>0)reveal(activeStep);
+  if(current)current.textContent=activeStep.querySelector('h3').textContent;
+  if(count)count.textContent=(active+1)+' of '+steps.length;
+  if(progress){progress.max=steps.length;progress.value=active+1;}
  };
  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',schedule,{passive:true});
+ root.addEventListener('toggle',schedule,true);
  update();
 })();
 
