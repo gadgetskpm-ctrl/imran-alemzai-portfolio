@@ -1,10 +1,13 @@
 # ALEMZAI
 
-> Independent creative technology studio in New York. ALEMZAI builds websites, automation, brand systems and practical IT solutions, and publishes ALEMZAI Tools, a free online calculator and converter website.
+> Independent web design, Shopify development and AI workflow automation studio. ALEMZAI builds websites, automation, brand systems and practical IT solutions, and publishes ALEMZAI Tools, a free online calculator and converter website.
 
 ## Studio
 
 - [ALEMZAI homepage](https://alemzai.com/): Services, selected work, process and studio information.
+- [Services and starting prices](https://alemzai.com/#services)
+- [Interactive inquiry workflow](https://alemzai.com/#workflow-demo)
+- [Project FAQ](https://alemzai.com/#faq)
 - [Contact](https://alemzai.com/#contact): Project inquiries.
 
 ## Product
